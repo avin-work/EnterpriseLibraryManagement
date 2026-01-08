@@ -27,7 +27,7 @@ class BookSecurityTest {
     private BookService bookService;
 
     @Test
-    @WithMockUser(roles = "MEMBER")
+    @WithMockUser(roles = "USER")
     void shouldReturn200WhenGettingAllBooks() throws Exception {
         Mockito.when(bookService.getAllBooks()).thenReturn(Collections.emptyList());
 
@@ -36,7 +36,7 @@ class BookSecurityTest {
     }
 
     @Test
-    @WithMockUser(roles = "MEMBER")
+    @WithMockUser(roles = "USER")
     void shouldReturn403WhenUserTriesToPostBook() throws Exception {
         // This will now correctly return 403 because it's not ADMIN
         mockMvc.perform(post("/api/books")

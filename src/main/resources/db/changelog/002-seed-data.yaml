@@ -3,20 +3,76 @@ databaseChangeLog:
       id: 2
       author: student
       changes:
+        # The 1 Admin
         - insert:
             tableName: users
             columns:
               - column: {name: username, value: "admin"}
               - column: {name: password, value: "$2a$12$WPVhL5aVrtqSmqavej0OuO0Iel2GRaCzHazuRMeXurWZztWORDbiS"}
-              - column: {name: role, value: "ADMIN"} # Matches Enum.ADMIN
+              - column: {name: role, value: "ADMIN"}
+
   - changeSet:
       id: 3
       author: student
-      context: dev
       changes:
+        # 5 Regular Users
         - insert:
             tableName: users
             columns:
-              - column: {name: username, value: "member"}
+              - column: {name: username, value: "avin"}
               - column: {name: password, value: "$2a$12$WPVhL5aVrtqSmqavej0OuO0Iel2GRaCzHazuRMeXurWZztWORDbiS"}
-              - column: {name: role, value: "USER"} # Matches Enum.USER
+              - column: {name: role, value: "USER"}
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: username, value: "athul"}
+              - column: {name: password, value: "$2a$12$WPVhL5aVrtqSmqavej0OuO0Iel2GRaCzHazuRMeXurWZztWORDbiS"}
+              - column: {name: role, value: "USER"}
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: username, value: "krishnadev"}
+              - column: {name: password, value: "$2a$12$WPVhL5aVrtqSmqavej0OuO0Iel2GRaCzHazuRMeXurWZztWORDbiS"}
+              - column: {name: role, value: "USER"}
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: username, value: "nikhil"}
+              - column: {name: password, value: "$2a$12$WPVhL5aVrtqSmqavej0OuO0Iel2GRaCzHazuRMeXurWZztWORDbiS"}
+              - column: {name: role, value: "USER"}
+        - insert:
+            tableName: users
+            columns:
+              - column: {name: username, value: "akshay"}
+              - column: {name: password, value: "$2a$12$WPVhL5aVrtqSmqavej0OuO0Iel2GRaCzHazuRMeXurWZztWORDbiS"}
+              - column: {name: role, value: "USER"}
+
+  - changeSet:
+      id: 4
+      author: student
+      changes:
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: title, value: "The Great Gatsby"}
+              - column: {name: author, value: "F. Scott Fitzgerald"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: title, value: "1984"}
+              - column: {name: author, value: "George Orwell"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: title, value: "The Hobbit"}
+              - column: {name: author, value: "J.R.R. Tolkien"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: title, value: "Brave New World"}
+              - column: {name: author, value: "Aldous Huxley"}
+        - insert:
+            tableName: books
+            columns:
+              - column: {name: title, value: "Clean Code"}
+              - column: {name: author, value: "Robert C. Martin"}

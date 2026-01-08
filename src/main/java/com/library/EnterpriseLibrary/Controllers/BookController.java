@@ -30,7 +30,7 @@ public class BookController {
     }
 
     @GetMapping("/books")
-    @PreAuthorize("hasAnyRole('ADMIN', 'MEMBER')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
     public ResponseEntity<List<BookEntity>> getAllBooks(){
         return ResponseEntity.ok(bookService.getAllBooks());
     }
